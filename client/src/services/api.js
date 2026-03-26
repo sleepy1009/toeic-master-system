@@ -2,7 +2,8 @@ import axios from 'axios';
 import useAuthStore from '../store/authStore';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api', 
+  //baseURL: 'http://localhost:5000/api', 
+  baseURL: 'https://toeic-master-system.onrender.com/api',
   headers: {
     'Content-Type': 'application/json',
   },
