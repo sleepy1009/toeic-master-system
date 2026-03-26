@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../services/api';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from 'recharts';
 import { CheckCircle, XCircle, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -11,7 +11,7 @@ const Result = () => {
   const [expandedPart, setExpandedPart] = useState(null);
 
   useEffect(() => {
-    axios.get(`http://localhost:5000/api/exams/result/${id}`)
+    api.get(`exams/result/${id}`)
       .then(res => setData(res.data))
       .catch(err => console.error(err))
       .finally(() => setIsLoading(false));
